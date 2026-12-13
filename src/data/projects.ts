@@ -28,6 +28,8 @@ export type Project = {
     layout: StageLayout;
     theme: StageTheme;
     screens: Screen[];
+    // 'wall' only: show whole images on phones instead of zooming in.
+    whole?: boolean;
     highlight?: { label: string; value: string };
     receipt?: { title: string; rows: [string, string][]; total: [string, string] };
   };
@@ -138,6 +140,53 @@ export const projects: Project[] = [
       { src: img('hitchy', 'brand'), title: 'Brand identity' },
       { src: img('hitchy', 'colors'), title: 'Color palette and variables' },
       { src: img('hitchy', 'buttons'), title: 'Buttons and inputs' },
+    ],
+  },
+  {
+    slug: 'tripora',
+    name: 'Tripora',
+    kind: 'desktop',
+    category: 'Travel Booking Website · Team of 3',
+    summary: 'A responsive travel website for discovering trips and requesting a booking on any device.',
+    problem: 'Travel sites often feel cluttered and become especially difficult to use on smaller screens.',
+    role: 'Product Designer',
+    tools: ['Figma', 'AI tools'],
+    date: '2026',
+    behance: 'https://www.behance.net/gallery/259907529/Tripora-Responsive-Travel-Booking-Experience',
+    frame: 'plain',
+    stage: {
+      layout: 'wall',
+      theme: 'neutral',
+      whole: true,
+      screens: [
+        { src: img('tripora', 'devices'), alt: 'Tripora home page on a laptop, a tablet and a phone', caption: 'One experience on desktop, tablet and mobile' },
+        { src: img('tripora', 'explore-top'), alt: 'Tripora Explore trips page on desktop and mobile', caption: 'Explore trips: search and filters' },
+        { src: img('tripora', 'book'), alt: 'Tripora Request to book page on desktop and mobile', caption: 'Request to book: a short form' },
+      ],
+    },
+    overview:
+      'Tripora is a responsive travel booking concept that aims to make discovering and requesting a journey feel calm, considered and human. It was designed in one week by a team of three product designers: Shahd Tweeg, Madonna Ebrahim and me. The initial UI was generated with AI, then our team reviewed it, refined it and made it responsive.',
+    question: 'How can a booking experience feel trustworthy and stay clear on every device?',
+    focusTitle: 'What the project covers',
+    focus: ['Visual identity, from the logo to travel materials', 'Design system: color, typography and components', 'Responsive grids: 12 columns on web, 8 on tablet, 4 on mobile', 'Home, Explore trips, Trip details and Request to book'],
+    insightsTitle: 'What we took forward',
+    insights: [
+      'Responsive design starts with content priority, not breakpoints.',
+      'AI accelerates exploration, but judgment creates a coherent product.',
+      'Generous space can make complex choices feel more manageable.',
+      'Real-device testing reveals hierarchy and touch issues early.',
+    ],
+    steps: [
+      { src: img('tripora', 'home'), title: 'Home', text: 'A first impression that balances inspiration with a clear path to search.' },
+      { src: img('tripora', 'explore'), title: 'Explore trips', text: 'Search and category filters narrow the collection without visual noise.' },
+      { src: img('tripora', 'details'), title: 'Trip details', text: 'Trip information, itinerary and the booking action in one flow.' },
+      { src: img('tripora', 'book'), title: 'Request to book', text: 'A short, commitment-free form keeps the final step low pressure.' },
+    ],
+    artifacts: [
+      { src: img('tripora', 'identity'), title: 'Visual identity' },
+      { src: img('tripora', 'materials'), title: 'Brand on travel materials' },
+      { src: img('tripora', 'colors'), title: 'Color and typography' },
+      { src: img('tripora', 'components'), title: 'Components' },
     ],
   },
   {
@@ -360,7 +409,7 @@ export const projects: Project[] = [
 ];
 
 // Change these two lists to decide which projects are featured. Every project stays accessible.
-const featuredSlugs = ['nuzul', 'signconnect', 'hitchy', 'flowpass', 'uns'];
+const featuredSlugs = ['nuzul', 'signconnect', 'tripora', 'hitchy', 'flowpass', 'uns'];
 const additionalSlugs = ['monoguide', 'zen-roots', 'ala-hesabak'];
 const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
 

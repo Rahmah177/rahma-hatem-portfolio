@@ -190,7 +190,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-plum); ou
   .wall { grid-template-columns: 1fr; }
   .wall figure:last-child { margin-top: 0; }
   .wall figure { overflow: hidden; }
-  .wall img { width: 170%; max-width: none; margin-left: -20%; }
+  .wall:not(.whole) img { width: 170%; max-width: none; margin-left: -20%; }
 }
 
 /* Hero portrait */

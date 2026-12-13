@@ -12,10 +12,10 @@ const Img = ({ s, className }: { s: Screen; className?: string }) => {
 };
 
 function Visual({ project }: { project: Project }) {
-  const { layout, screens, receipt } = project.stage;
+  const { layout, screens, receipt, whole } = project.stage;
   switch (layout) {
     case 'wall':
-      return <Stagger className="wall">{screens.map((s) => <figure key={s.src}><Img s={s} /><figcaption>{s.caption}</figcaption></figure>)}</Stagger>;
+      return <Stagger className={`wall ${whole ? 'whole' : ''}`}>{screens.map((s) => <figure key={s.src}><Img s={s} /><figcaption>{s.caption}</figcaption></figure>)}</Stagger>;
     case 'phones':
       return <Stagger className="phones">{screens.map((s) => <div className="phone" key={s.src}><Img s={s} /></div>)}</Stagger>;
     case 'rise':

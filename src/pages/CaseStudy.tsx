@@ -60,7 +60,7 @@ export default function CaseStudy() {
 
       {(project.goals || project.users || project.insights) && (
         <section className="bg-shell">
-          <div className="wrap grid gap-10 py-[clamp(48px,7vw,96px)] md:grid-cols-2">
+          <div className={`wrap grid gap-10 py-[clamp(48px,7vw,96px)] ${project.users ? 'md:grid-cols-2' : ''}`}>
             {project.users && (
               <Reveal>
                 <h2 className="text-3xl font-extrabold text-aub">Who it serves</h2>
